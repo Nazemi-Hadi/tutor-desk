@@ -1,9 +1,9 @@
 {
- "version": 8,
+ "version": 9,
  "term": {
   "name": "Semester 1, 2026/27",
   "start": "2026-09-21",
-  "weeks": 15
+  "weeks": 14
  },
  "courses": [
   {
@@ -897,7 +897,7 @@
      "kind": "Exam",
      "title": "EC421 exam",
      "group": "",
-     "location": "CW201",
+     "location": "CW201 - Cathedral Wing",
      "with": "Laeticia",
      "notes": "Additional requirements \u2013 5 students",
      "status": "planned"
