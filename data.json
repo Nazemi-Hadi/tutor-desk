@@ -1,9 +1,9 @@
 {
- "version": 7,
+ "version": 8,
  "term": {
   "name": "Semester 1, 2026/27",
   "start": "2026-09-21",
-  "weeks": 12
+  "weeks": 15
  },
  "courses": [
   {
@@ -837,6 +837,108 @@
      "kind": "Lecture",
      "group": "lecI",
      "location": "GH702 - Graham Hills",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "exams-std",
+   "code": "Exams",
+   "title": "Standard exams - December 2026",
+   "role": "invig",
+   "color": "c4",
+   "pageUrl": "",
+   "links": [],
+   "groups": [],
+   "sessions": [
+    {
+     "id": "ex-ec215-20261208",
+     "date": "2026-12-08",
+     "start": "10:00",
+     "end": "12:00",
+     "kind": "Exam",
+     "title": "EC215 exam",
+     "group": "",
+     "location": "Barony Main Hall - Barony Hall",
+     "with": "Markus, Jonathan, Nikos",
+     "notes": "Standard exam \u2013 200 students, 4 invigilators",
+     "status": "planned"
+    },
+    {
+     "id": "ex-ec422-20261215",
+     "date": "2026-12-15",
+     "start": "14:00",
+     "end": "16:00",
+     "kind": "Exam",
+     "title": "EC422 exam",
+     "group": "",
+     "location": "JB328 & JB329 - Teaching and Learning Building",
+     "with": "Luigi, Rosemary",
+     "notes": "Standard exam \u2013 113 students, 3 invigilators",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "exams-ar",
+   "code": "AR Exams",
+   "title": "Additional requirement exams - December 2026",
+   "role": "invig",
+   "color": "c8",
+   "pageUrl": "",
+   "links": [],
+   "groups": [],
+   "sessions": [
+    {
+     "id": "ex-ec421-20261209",
+     "date": "2026-12-09",
+     "start": "10:00",
+     "end": "12:30",
+     "kind": "Exam",
+     "title": "EC421 exam",
+     "group": "",
+     "location": "CW201",
+     "with": "Laeticia",
+     "notes": "Additional requirements \u2013 5 students",
+     "status": "planned"
+    },
+    {
+     "id": "ex-ec988-20261210",
+     "date": "2026-12-10",
+     "start": "14:00",
+     "end": "16:30",
+     "kind": "Exam",
+     "title": "EC988 exam",
+     "group": "",
+     "location": "SW205 - Stenhouse Wing",
+     "with": "Rosemary",
+     "notes": "Additional requirements \u2013 4 students, 2 need a PC",
+     "status": "planned"
+    },
+    {
+     "id": "ex-ec953-20261214",
+     "date": "2026-12-14",
+     "start": "14:00",
+     "end": "16:30",
+     "kind": "Exam",
+     "title": "EC953 exam",
+     "group": "",
+     "location": "SW203 - Stenhouse Wing",
+     "with": "Only you",
+     "notes": "Additional requirements \u2013 7 students, 3 need a PC; room shared with AccFin",
+     "status": "planned"
+    },
+    {
+     "id": "ex-ec315-20261217",
+     "date": "2026-12-17",
+     "start": "14:00",
+     "end": "16:45",
+     "kind": "Exam",
+     "title": "EC315 exam",
+     "group": "",
+     "location": "SW203 - Stenhouse Wing",
+     "with": "Joseph",
+     "notes": "Additional requirements \u2013 9 students, all on PC",
      "status": "planned"
     }
    ]

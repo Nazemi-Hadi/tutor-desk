@@ -19,7 +19,7 @@
   --accent:#1E3A9E; --accent-ink:#FFFFFF; --soft:#E4E9F5;
   --hero:#0F1B33; --hero-ink:#F2F4F8; --hero-muted:#A6B1C6; --hero-line:#26365A; --live:#E9B44C;
   --ok:#1C7F54; --ok-soft:#DDF1E7; --warn:#A8670F; --bad:#B93A33; --bad-soft:#F8E1DF;
-  --c1:#2B50D8; --c2:#0B8574; --c3:#B93A33; --c4:#A8670F; --c5:#7448C4; --c6:#C2477A; --c7:#55701F;
+  --c1:#2B50D8; --c2:#0B8574; --c3:#B93A33; --c4:#A8670F; --c5:#7448C4; --c6:#C2477A; --c7:#55701F; --c8:#3E5A84;
   --display:"Source Serif 4", Georgia, "Times New Roman", serif;
   --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -29,14 +29,14 @@
   --bg:#0D131B; --surface:#151D28; --sunk:#111821; --ink:#E5EBF3; --muted:#93A0B2; --line:#263245;
   --accent:#7E9BFF; --accent-ink:#0D131B; --soft:#1B2742;
   --ok:#4CC28A; --ok-soft:#14302A; --warn:#E0A54A; --bad:#F07A71; --bad-soft:#3A1D1D;
-  --c1:#7E9BFF; --c2:#3CC4AE; --c3:#F07A71; --c4:#E0A54A; --c5:#B293F5; --c6:#EE86B0; --c7:#A8C86A;
+  --c1:#7E9BFF; --c2:#3CC4AE; --c3:#F07A71; --c4:#E0A54A; --c5:#B293F5; --c6:#EE86B0; --c7:#A8C86A; --c8:#8FB0DE;
   --hero:#18264A; --hero-ink:#F2F4F8; --hero-muted:#A9B5CC; --hero-line:#2C3D66; --live:#F0C063;
   color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0D131B; --surface:#151D28; --sunk:#111821; --ink:#E5EBF3; --muted:#93A0B2; --line:#263245;
   --accent:#7E9BFF; --accent-ink:#0D131B; --soft:#1B2742;
   --ok:#4CC28A; --ok-soft:#14302A; --warn:#E0A54A; --bad:#F07A71; --bad-soft:#3A1D1D;
-  --c1:#7E9BFF; --c2:#3CC4AE; --c3:#F07A71; --c4:#E0A54A; --c5:#B293F5; --c6:#EE86B0; --c7:#A8C86A;
+  --c1:#7E9BFF; --c2:#3CC4AE; --c3:#F07A71; --c4:#E0A54A; --c5:#B293F5; --c6:#EE86B0; --c7:#A8C86A; --c8:#8FB0DE;
   --hero:#18264A; --hero-ink:#F2F4F8; --hero-muted:#A9B5CC; --hero-line:#2C3D66; --live:#F0C063;
   color-scheme:dark }
 *{box-sizing:border-box}
@@ -372,7 +372,7 @@ img{max-width:100%}
 
 <script>
 (() => {
-const COLORS = ["c1","c2","c3","c4","c5","c6","c7"];
+const COLORS = ["c1","c2","c3","c4","c5","c6","c7","c8"];
 const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const DAYS_LONG = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const KINDS = ["Tutorial","Lab","Lecture","Seminar","Workshop","Office hours","Exam","Other"];
@@ -710,6 +710,7 @@ function renderNext(now) {
         <h2>${esc(titleOf(s))}</h2>
         <div class="hero-meta">
           ${s.groupObj ? `<span>Group <b>${esc(s.groupObj.name)}</b></span>` : ""}
+          ${s.with ? `<span>With <b>${esc(s.with)}</b></span>` : ""}
           <span>Week <b class="mono">${s.week}</b></span>
           <span>${meet ? (c.source || "Meeting") : roleLabel(c.role)}</span>
         </div>
@@ -727,7 +728,7 @@ function renderNext(now) {
     const r = splitRoom(s.location);
     return `<li class="${state}" style="--cc:var(--${s.course.color||"c1"})">
       <span class="t">${todays.length ? esc(s.start) : DAYS[dow(s.startAt)]}</span><span class="pin"></span>
-      <div class="w"><b>${esc(isMeet(s) ? s.title : s.course.code)}</b>${r.room ? " \u00b7 " + esc(r.room) : ""}${clashTag(s)}<div>${todays.length ? "" : esc(s.start) + " \u00b7 "}${esc(s.kind || "")}${s.groupObj ? " \u00b7 " + esc(s.groupObj.name) : ""}</div></div>
+      <div class="w"><b>${esc(isMeet(s) || s.title ? s.title : s.course.code)}</b>${r.room ? " \u00b7 " + esc(r.room) : ""}${clashTag(s)}<div>${todays.length ? "" : esc(s.start) + " \u00b7 "}${esc(s.kind || "")}${s.groupObj ? " \u00b7 " + esc(s.groupObj.name) : ""}</div></div>
       ${tag ? `<span class="tag ${state}">${tag}</span>` : `<span></span>`}
     </li>`;
   }).join("");
@@ -772,6 +773,7 @@ function slotHTML(s, now) {
     <div><span class="code" style="--cc:var(--${c.color||"c1"})">${esc(c.code)}</span> <span class="kind">${esc(s.kind||"")}</span>${extraTag(s)}${clashTag(s)}</div>
     <div class="slot-title">${esc(titleOf(s))}</div>
     ${s.groupObj ? `<div class="grp">${esc(s.groupObj.name)}${s.groupObj.topic ? " \u00b7 " + esc(s.groupObj.topic) : ""}</div>` : ""}
+    ${s.with ? `<div class="grp">With ${esc(s.with)}</div>` : ""}
     ${s.location || !isMeet(s) ? `<div class="loc"><span class="muted">${isMeet(s) ? "Where" : "Room"}</span> <b>${esc(s.location || "TBC")}</b></div>` : ""}
     <div class="links">
       ${s.joinUrl ? `<a class="btn small ghost" href="${esc(safeUrl(s.joinUrl))}" target="_blank" rel="noopener">Join \u2197</a>` : ""}
@@ -920,7 +922,7 @@ function renderCalendar(now) {
       const top = (st - h0 * 60) / 60 * HOUR_PX, height = Math.max((en - st) / 60 * HOUR_PX - 2, 18);
       const past = s.endAt < now, short = en - st < 45;
       const r = splitRoom(s.location);
-      const head = isMeet(s) ? esc(s.title) : `${esc(s.course.code)} <span class="ev-kind">${esc(s.kind || "")}</span>`;
+      const head = isMeet(s) ? esc(s.title) : `${esc(s.title || s.course.code)} <span class="ev-kind">${esc(s.kind || "")}</span>`;
       const sub = isMeet(s) ? (r.room ? esc(r.room) : "") : `${esc(r.room)}${s.groupObj ? " \u00b7 " + esc(s.groupObj.name) : ""}`;
       return `<button class="ev ${past ? "past" : ""} ${s.status === "cancelled" ? "cancelled" : ""} ${s.clash ? "clash" : ""} ${short ? "short" : ""} ${s.course.id === MINE.id ? "mine" : ""}"
         style="--cc:var(--${s.course.color || "c1"});top:${top}px;height:${height}px;left:calc(${col / n * 100}% + 2px);width:calc(${100 / n}% - 4px)"
@@ -979,6 +981,8 @@ function openEvent(key) {
         <dt>When</dt><dd>${DAYS_LONG[dow(s.startAt)]} ${niceDate(s.startAt)}, <span class="mono">${esc(s.start)}\u2013${esc(s.end || "")}</span> \u00b7 Week ${s.week}</dd>
         <dt>${isMeet(s) ? "Where" : "Room"}</dt><dd>${esc(r.room || "TBC")}${r.bld ? ` \u00b7 ${esc(r.bld)}` : ""}</dd>
         ${s.groupObj ? `<dt>Group</dt><dd>${esc(s.groupObj.name)}${s.groupObj.topic ? ` \u00b7 ${esc(s.groupObj.topic)}` : ""}</dd>` : ""}
+        ${s.with ? `<dt>With</dt><dd>${esc(s.with)}</dd>` : ""}
+        ${s.notes && !c.virtual ? `<dt>Details</dt><dd>${esc(s.notes)}</dd>` : ""}
         <dt>Source</dt><dd>${c.virtual ? c.source : `${esc(c.title)} \u00b7 ${roleLabel(c.role)}`}</dd>
         ${c.virtual ? "" : `<dt>Status</dt><dd>${st[0].toUpperCase() + st.slice(1)}</dd>`}
       </dl>
